@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { BrainNetDiagram } from "../brainnet/BrainNetDiagram";
 import { AnimatedSurveyStat } from "./AnimatedSurveyStat";
 import { LandingTestimonials } from "./LandingTestimonials";
@@ -33,6 +33,35 @@ function scrollToId(id: string) {
 export function LandingPage() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [videoOpen, setVideoOpen] = useState(false);
+  const heroPhotoRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const photo = heroPhotoRef.current;
+    if (!photo) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (reduced.matches) return;
+
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const rect = photo.getBoundingClientRect();
+      const progress = Math.min(1, Math.max(0, (window.innerHeight - rect.top) / (window.innerHeight + rect.height)));
+      const shift = (progress - 0.35) * 18;
+      photo.style.setProperty("--cca-hero-parallax", `${shift.toFixed(2)}px`);
+    };
+    const onScroll = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
 
   return (
     <div className="cca-landing min-h-screen">
@@ -70,7 +99,7 @@ export function LandingPage() {
             ))}
           </nav>
 
-          <Link href={SIGN_IN_HREF} className="cca-btn cca-btn-primary ml-auto lg:ml-3">
+          <Link href={SIGN_IN_HREF} className="cca-btn cca-hero-btn cca-hero-btn-primary ml-auto lg:ml-3">
             Sign In
           </Link>
 
@@ -111,21 +140,22 @@ export function LandingPage() {
       </header>
 
       <main>
-        <section id="home" className="cca-section scroll-mt-24 bg-white">
-          <div className="cca-wrap grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
-            <div>
-              <p className="cca-kicker">Cognitive Care Assistant</p>
-              <h1 className="mt-3 text-[clamp(2.3rem,5vw,4.1rem)] font-semibold leading-[1.05] tracking-[-0.035em] text-[#0b1f3a]">
+        <section id="home" className="cca-hero scroll-mt-24">
+          <div className="cca-hero-atmosphere" aria-hidden="true" />
+          <div className="cca-hero-inner">
+            <div className="cca-hero-copy">
+              <p className="cca-kicker cca-hero-kicker">Cognitive Care Assistant</p>
+              <h1 className="cca-hero-title">
                 Reimagining the Future of Dementia Care.
               </h1>
-              <p className="mt-5 max-w-xl text-lg leading-relaxed text-slate-600 sm:text-xl">
+              <p className="cca-hero-lead">
                 Bridging biomedical engineering, artificial intelligence, and cognitive monitoring to empower
                 caregivers and support individuals living with dementia.
               </p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <div className="cca-hero-actions">
                 <a
                   href="#innovation"
-                  className="cca-btn cca-btn-primary"
+                  className="cca-btn cca-hero-btn cca-hero-btn-primary"
                   onClick={(event) => {
                     event.preventDefault();
                     scrollToId("innovation");
@@ -135,7 +165,7 @@ export function LandingPage() {
                 </a>
                 <a
                   href="#research"
-                  className="cca-btn cca-btn-secondary"
+                  className="cca-btn cca-hero-btn cca-hero-btn-secondary"
                   onClick={(event) => {
                     event.preventDefault();
                     scrollToId("research");
@@ -143,20 +173,32 @@ export function LandingPage() {
                 >
                   See the Research
                 </a>
-                <Link href={SIGN_IN_HREF} className="cca-btn cca-btn-ghost">
+                <Link href={SIGN_IN_HREF} className="cca-hero-text-link">
                   Open CCA App
                 </Link>
               </div>
+              <p className="cca-hero-award">
+                <Image
+                  src="/images/CAClogo-dome-only-color.png"
+                  alt=""
+                  width={36}
+                  height={36}
+                  className="cca-hero-award-logo"
+                />
+                <span>Winner of the 2025 Congressional App Challenge, Florida District 17.</span>
+              </p>
             </div>
-            <figure className="overflow-hidden rounded-[1.6rem] bg-slate-100 shadow-[0_30px_70px_-40px_rgba(15,23,42,0.55)]">
-              <Image
-                src="/images/CCA-Original-Photo-Tablet.png"
-                alt="An older adult using the Cognitive Care Assistant dashboard on a tablet"
-                width={815}
-                height={608}
-                className="cca-photo"
-                priority
-              />
+            <figure className="cca-hero-photo">
+              <div ref={heroPhotoRef} className="cca-hero-photo-frame">
+                <Image
+                  src="/images/CCA-Original-Photo-Tablet.png"
+                  alt="An older adult using the Cognitive Care Assistant dashboard on a tablet"
+                  width={815}
+                  height={608}
+                  className="cca-hero-photo-image"
+                  priority
+                />
+              </div>
             </figure>
           </div>
         </section>
