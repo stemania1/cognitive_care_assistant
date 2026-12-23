@@ -68,22 +68,27 @@ export function SignInTopBar() {
     >
       <div className="mx-auto flex h-14 w-full max-w-none items-center gap-2 px-3 sm:h-16 sm:gap-3 sm:px-4 lg:px-6 xl:px-8 2xl:px-10">
         <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3 md:gap-4">
-          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <Link
+            href="/"
+            className="inline-flex min-h-10 shrink-0 items-center rounded-md border border-white/30 bg-white/10 px-2.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/80 sm:min-h-11 sm:px-3 sm:text-sm"
+          >
+            Back to Home
+          </Link>
+          <Link href="/" className="flex shrink-0 items-center gap-2 sm:gap-3" aria-label="Cognitive Care Assistant home">
             <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-lg bg-white/10 sm:h-10 sm:w-10">
               <Image
                 src="/digital_brain.png"
-                alt=""
+                alt="Cognitive Care Assistant"
                 width={40}
                 height={40}
                 className="object-contain p-1"
                 priority
-                aria-hidden
               />
             </div>
             <span className="hidden min-w-0 max-w-[8rem] truncate text-xs font-semibold tracking-tight text-white sm:block sm:max-w-[11rem] sm:text-sm md:max-w-[14rem] lg:max-w-none lg:text-base">
               Cognitive Care Assistant
             </span>
-          </div>
+          </Link>
 
           <nav
             className="flex min-w-0 flex-1 items-center justify-start gap-1.5 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] sm:gap-2 [&::-webkit-scrollbar]:hidden"

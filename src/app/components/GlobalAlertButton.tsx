@@ -13,7 +13,7 @@ export function GlobalAlertButton() {
     [alerts]
   );
 
-  if (pathname.startsWith("/signin") || pathname.startsWith("/signup")) {
+  if (pathname === "/" || pathname.startsWith("/signin") || pathname.startsWith("/signup")) {
     return null;
   }
 
