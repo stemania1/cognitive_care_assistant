@@ -147,18 +147,6 @@ export function LandingPage() {
                   Open CCA App
                 </Link>
               </div>
-              <div className="mt-8 flex items-center gap-3">
-                <Image
-                  src="/images/CAClogo-dome-only-color.png"
-                  alt="Congressional App Challenge"
-                  width={56}
-                  height={56}
-                  className="h-12 w-12 object-contain"
-                />
-                <p className="text-sm leading-snug text-slate-600 sm:text-base">
-                  Winner of the 2025 Congressional App Challenge, Florida District 17.
-                </p>
-              </div>
             </div>
             <figure className="overflow-hidden rounded-[1.6rem] bg-slate-100 shadow-[0_30px_70px_-40px_rgba(15,23,42,0.55)]">
               <Image
