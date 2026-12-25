@@ -160,8 +160,10 @@ export function LandingPage() {
                 <Image
                   src="/images/CCA-Original-Photo-Tablet.png"
                   alt="An older adult using the Cognitive Care Assistant dashboard on a tablet"
-                  width={815}
-                  height={608}
+                  width={3260}
+                  height={2432}
+                  sizes="(max-width: 1024px) 100vw, 65vw"
+                  quality={95}
                   className="cca-hero-photo-image"
                   priority
                 />

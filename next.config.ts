@@ -12,6 +12,7 @@ const nextConfig: NextConfig = {
     "@serialport/parser-readline",
   ],
   images: {
+    qualities: [75, 95],
     remotePatterns: [
       {
         protocol: 'https',
