@@ -28,7 +28,7 @@ export function CareTogetherLoadScreen() {
 
   if (!clientReady) return null;
   // Public landing page should be immediately readable for signed-out visitors.
-  if (pathname === "/") return null;
+  if (pathname === "/" || pathname === "/landing") return null;
 
   return <CareIntroSequence />;
 }

@@ -20,7 +20,7 @@ export function AlertsPanelLayer() {
     [alerts]
   );
 
-  if (pathname === "/" || pathname.startsWith("/signin") || pathname.startsWith("/signup")) {
+  if (pathname === "/" || pathname === "/landing" || pathname.startsWith("/signin") || pathname.startsWith("/signup")) {
     return null;
   }
 

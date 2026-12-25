@@ -74,7 +74,7 @@ export function LandingPage() {
 
       <header className="cca-landing-nav relative">
         <div className="mx-auto flex min-h-[72px] w-[min(1180px,100%)] items-center gap-3 px-4 sm:px-6">
-          <Link href="/" className="flex min-w-0 items-center gap-3" aria-label="Cognitive Care Assistant home">
+          <Link href="/landing" className="flex min-w-0 items-center gap-3" aria-label="Cognitive Care Assistant home">
             <span className="relative h-11 w-11 overflow-hidden rounded-xl bg-[#071428]">
               <Image src="/digital_brain.png" alt="" width={44} height={44} className="object-contain p-1.5" priority />
             </span>
