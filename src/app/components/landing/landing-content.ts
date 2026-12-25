@@ -65,9 +65,12 @@ export const APP_MODULES = [
 export type ExpertProfile = {
   id: string;
   name: string;
-  role: string;
-  review?: InsightReview;
-  quoteMissing?: boolean;
+  credentials: string;
+  title: string;
+  affiliation?: string;
+  details: string[];
+  quote: string;
+  headshotSrc?: string;
 };
 
 const reviewById = Object.fromEntries(INSIGHT_REVIEWS.map((review) => [review.id, review]));
@@ -76,26 +79,50 @@ export const EXPERT_PROFILES: ExpertProfile[] = [
   {
     id: "lodeiro-polinsky",
     name: "Dr. Gabriela C. Lodeiro-Polinsky, PsyD",
-    role: "Clinical Psychologist",
-    review: reviewById["lodeiro-polinsky"],
+    credentials: "PsyD",
+    title: "Clinical Psychologist",
+    affiliation: "Clinical Psychology Professional Center LLC",
+    details: [
+      "Sarasota, Florida",
+      "Collaborates with physicians and multidisciplinary medical groups",
+      "18+ years of diverse clinical experience",
+    ],
+    quote: reviewById["lodeiro-polinsky"].quote,
   },
   {
     id: "van-passel",
     name: "Dr. Leonie M. Van Passel, MD",
-    role: "Neurologist",
-    review: reviewById["van-passel"],
+    credentials: "MD",
+    title: "Neurologist",
+    affiliation: "Sarasota Memorial Hospital",
+    details: [
+      "Subspecialties: Epilepsy, Neurophysiology, Sleep Medicine",
+      "MD, Utrecht University Faculty of Medicine",
+      "20+ years in practice · Neurology",
+    ],
+    quote: reviewById["van-passel"].quote,
   },
   {
     id: "travelute",
     name: "Catherine Travelute, PhD",
-    role: "Education and Program Development",
-    review: reviewById["travelute"],
+    credentials: "PhD",
+    title: "Education and Program Development",
+    affiliation: "Mercer University",
+    details: [
+      "Learning-focused program implementation & management",
+      "20+ years in education · Continuous quality improvement",
+      "Sarasota, Florida",
+    ],
+    quote: reviewById["travelute"].quote,
   },
   {
     id: "kruse",
     name: "Dr. Robert Kruse",
-    role: "Medicine and Biomedical Engineering",
-    quoteMissing: true,
+    credentials: "Medicine and Biomedical Engineering",
+    title: "Medicine and Biomedical Engineering",
+    details: [],
+    quote:
+      "Dementia care is an area where families and caregivers need more support, and where earlier recognition of changes in cognition, behavior, function, and daily routines could make a meaningful difference.",
   },
 ];
 

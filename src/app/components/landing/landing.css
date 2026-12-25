@@ -557,6 +557,138 @@
   }
 }
 
+.cca-expert-section {
+  padding: 5.5rem 1.25rem;
+  background: linear-gradient(180deg, #ffffff 0%, #f4f8fd 52%, #eef5fc 100%);
+}
+
+.cca-expert-heading {
+  margin: 0.55rem 0 0;
+  color: #0b1f3a;
+  font-size: clamp(2rem, 4vw, 3.15rem);
+  font-weight: 720;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+}
+
+.cca-expert-subtitle {
+  margin: 0.9rem 0 0;
+  max-width: 40rem;
+  color: #334155;
+  font-size: 1.12rem;
+  line-height: 1.65;
+}
+
+.cca-expert-grid {
+  display: grid;
+  gap: 0;
+  margin-top: 2.75rem;
+}
+
+.cca-expert-profile {
+  position: relative;
+  padding: 1.75rem 0 2rem;
+  border-top: 1px solid rgba(15, 39, 72, 0.1);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 520ms ease, transform 520ms ease, background 200ms ease, border-color 200ms ease;
+}
+
+.cca-expert-profile.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.cca-expert-profile:hover {
+  background: rgba(255, 255, 255, 0.55);
+  border-top-color: rgba(29, 78, 216, 0.35);
+}
+
+.cca-expert-headshot {
+  display: block;
+  width: 4.5rem;
+  height: 4.5rem;
+  margin-bottom: 1rem;
+  object-fit: cover;
+  border-radius: 999px;
+}
+
+.cca-expert-quote-mark {
+  margin: 0;
+  color: #1d4ed8;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 3.4rem;
+  line-height: 0.7;
+}
+
+.cca-expert-quote {
+  margin: 0.85rem 0 0;
+}
+
+.cca-expert-quote p {
+  margin: 0;
+  color: #0f2748;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.cca-expert-meta {
+  margin-top: 1.35rem;
+}
+
+.cca-expert-meta h3 {
+  margin: 0;
+  color: #0b1f3a;
+  font-size: 1.05rem;
+  font-weight: 680;
+  letter-spacing: -0.02em;
+}
+
+.cca-expert-title,
+.cca-expert-affiliation {
+  margin: 0.28rem 0 0;
+  color: #1d4ed8;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.cca-expert-affiliation {
+  color: #334155;
+}
+
+.cca-expert-meta ul {
+  margin: 0.55rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: #475569;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+@media (min-width: 768px) {
+  .cca-expert-section {
+    padding: 6.25rem 2rem;
+  }
+
+  .cca-expert-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 3rem;
+  }
+
+  .cca-expert-profile {
+    padding: 2rem 0.35rem 2.25rem;
+  }
+
+  .cca-expert-profile:nth-child(odd) {
+    padding-right: 1.5rem;
+    border-right: 1px solid rgba(15, 39, 72, 0.08);
+  }
+
+  .cca-expert-quote p {
+    font-size: 1.08rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cca-landing *,
   .cca-landing *::before,
@@ -564,6 +696,11 @@
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+
+  .cca-expert-profile {
+    opacity: 1;
+    transform: none;
   }
 }
 

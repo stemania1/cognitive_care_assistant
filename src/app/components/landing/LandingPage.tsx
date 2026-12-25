@@ -4,14 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { AnimatedSurveyStat } from "./AnimatedSurveyStat";
-import { LandingTestimonials } from "./LandingTestimonials";
+import { ExpertPerspectives } from "./ExpertPerspectives";
 import { MyoWareShowcase } from "./MyoWareShowcase";
 import {
-  ALL_TESTIMONIALS,
   APP_MODULES,
   EXPERT_PROFILES,
   NAV_LINKS,
-  RESPONDENT_GROUPS,
   SENSING_POINTS,
   SIGN_IN_HREF,
   SURVEY_STATS,
@@ -311,63 +309,13 @@ export function LandingPage() {
             </div>
           </div>
 
-          <div className="cca-section bg-white">
+          <div className="cca-expert-section">
             <div className="cca-wrap">
-              <p className="cca-kicker">Expert and Community Feedback</p>
-              <h2 className="cca-h2 text-[#0b1f3a]">Guided by Experts. Inspired by Families.</h2>
-              <p className="cca-lead">
-                Feedback below is drawn from the existing CCA user-insights content. Quotations are reproduced without changing their meaning.
+              <h2 className="cca-expert-heading">Expert Perspectives</h2>
+              <p className="cca-expert-subtitle">
+                Insights from professionals in healthcare, neuroscience, psychology, and education.
               </p>
-              <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-                {RESPONDENT_GROUPS.map((group) => (
-                  <li key={group} className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-4 text-center text-sm font-semibold text-slate-800">
-                    {group}
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-10 grid gap-4 md:grid-cols-2">
-                {EXPERT_PROFILES.map((expert) => (
-                  <article key={expert.id} className="cca-card p-6">
-                    <div className="flex items-start gap-4">
-                      <div
-                        className="cca-placeholder flex h-16 w-16 shrink-0 items-center justify-center rounded-full text-sm font-semibold"
-                        aria-hidden
-                      >
-                        {expert.name
-                          .split(" ")
-                          .filter((part) => part[0] === part[0]?.toUpperCase())
-                          .slice(0, 2)
-                          .map((part) => part[0])
-                          .join("")}
-                      </div>
-                      <div>
-                        <h3 className="text-lg font-semibold text-slate-900">{expert.name}</h3>
-                        <p className="text-sm text-slate-600">{expert.role}</p>
-                        <p className="mt-1 text-xs text-slate-500">Approved headshot not available in the repository.</p>
-                      </div>
-                    </div>
-                    {expert.review ? (
-                      <>
-                        <p className="mt-4 text-base leading-relaxed text-slate-700">&ldquo;{expert.review.quote}&rdquo;</p>
-                        <ul className="mt-3 space-y-1 text-sm text-slate-600">
-                          {expert.review.lines.map((line) => (
-                            <li key={line}>{line}</li>
-                          ))}
-                        </ul>
-                      </>
-                    ) : (
-                      <p className="cca-placeholder mt-4 rounded-xl px-4 py-3 text-sm">
-                        No approved quotation for Dr. Robert Kruse was found in the repository, so none is published here.
-                      </p>
-                    )}
-                  </article>
-                ))}
-              </div>
-
-              <div className="mt-12">
-                <LandingTestimonials reviews={ALL_TESTIMONIALS} />
-              </div>
+              <ExpertPerspectives experts={EXPERT_PROFILES} />
             </div>
           </div>
 
