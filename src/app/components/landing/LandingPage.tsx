@@ -33,32 +33,69 @@ function scrollToId(id: string) {
 export function LandingPage() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [videoOpen, setVideoOpen] = useState(false);
+  const heroRef = useRef<HTMLElement>(null);
   const heroPhotoRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const hero = heroRef.current;
     const photo = heroPhotoRef.current;
-    if (!photo) return;
+    if (!hero || !photo) return;
+
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (reduced.matches) return;
+    const coarse = window.matchMedia("(pointer: coarse)");
+    const hoverNone = window.matchMedia("(hover: none)");
+    if (reduced.matches || coarse.matches || hoverNone.matches) return;
 
     let frame = 0;
-    const update = () => {
-      frame = 0;
-      const rect = photo.getBoundingClientRect();
-      const progress = Math.min(1, Math.max(0, (window.innerHeight - rect.top) / (window.innerHeight + rect.height)));
-      const shift = (progress - 0.35) * 18;
-      photo.style.setProperty("--cca-hero-parallax", `${shift.toFixed(2)}px`);
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
+
+    const apply = () => {
+      photo.style.setProperty("--cca-hero-parallax-x", `${currentX.toFixed(2)}px`);
+      photo.style.setProperty("--cca-hero-parallax-y", `${currentY.toFixed(2)}px`);
     };
-    const onScroll = () => {
-      if (frame) return;
-      frame = window.requestAnimationFrame(update);
+
+    const tick = () => {
+      currentX += (targetX - currentX) * 0.12;
+      currentY += (targetY - currentY) * 0.12;
+      apply();
+      if (Math.abs(targetX - currentX) > 0.04 || Math.abs(targetY - currentY) > 0.04) {
+        frame = window.requestAnimationFrame(tick);
+      } else {
+        currentX = targetX;
+        currentY = targetY;
+        apply();
+        frame = 0;
+      }
     };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+
+    const startTick = () => {
+      if (!frame) frame = window.requestAnimationFrame(tick);
+    };
+
+    const onPointerMove = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") return;
+      const rect = hero.getBoundingClientRect();
+      const nx = ((event.clientX - rect.left) / Math.max(rect.width, 1)) * 2 - 1;
+      const ny = ((event.clientY - rect.top) / Math.max(rect.height, 1)) * 2 - 1;
+      targetX = Math.max(-1, Math.min(1, nx)) * 10;
+      targetY = Math.max(-1, Math.min(1, ny)) * 10;
+      startTick();
+    };
+
+    const onPointerLeave = () => {
+      targetX = 0;
+      targetY = 0;
+      startTick();
+    };
+
+    hero.addEventListener("pointermove", onPointerMove);
+    hero.addEventListener("pointerleave", onPointerLeave);
     return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      hero.removeEventListener("pointermove", onPointerMove);
+      hero.removeEventListener("pointerleave", onPointerLeave);
       if (frame) window.cancelAnimationFrame(frame);
     };
   }, []);
@@ -140,13 +177,14 @@ export function LandingPage() {
       </header>
 
       <main>
-        <section id="home" className="cca-hero scroll-mt-24">
+        <section id="home" ref={heroRef} className="cca-hero scroll-mt-24">
           <div className="cca-hero-atmosphere" aria-hidden="true" />
           <div className="cca-hero-inner">
             <div className="cca-hero-copy">
               <p className="cca-kicker cca-hero-kicker">Cognitive Care Assistant</p>
               <h1 className="cca-hero-title">
-                Reimagining the Future of Dementia Care.
+                Reimagining the Future of{" "}
+                <span className="cca-hero-title-accent">Dementia Care.</span>
               </h1>
               <p className="cca-hero-lead">
                 Bridging biomedical engineering, artificial intelligence, and cognitive monitoring to empower
@@ -155,7 +193,7 @@ export function LandingPage() {
               <div className="cca-hero-actions">
                 <a
                   href="#innovation"
-                  className="cca-btn cca-hero-btn cca-hero-btn-primary"
+                  className="cca-hero-cta cca-hero-cta-primary"
                   onClick={(event) => {
                     event.preventDefault();
                     scrollToId("innovation");
@@ -165,7 +203,7 @@ export function LandingPage() {
                 </a>
                 <a
                   href="#research"
-                  className="cca-btn cca-hero-btn cca-hero-btn-secondary"
+                  className="cca-hero-cta cca-hero-cta-secondary"
                   onClick={(event) => {
                     event.preventDefault();
                     scrollToId("research");
@@ -181,8 +219,8 @@ export function LandingPage() {
                 <Image
                   src="/images/CAClogo-dome-only-color.png"
                   alt=""
-                  width={36}
-                  height={36}
+                  width={44}
+                  height={44}
                   className="cca-hero-award-logo"
                 />
                 <span>Winner of the 2025 Congressional App Challenge, Florida District 17.</span>
