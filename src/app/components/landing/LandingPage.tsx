@@ -644,7 +644,10 @@ export function LandingPage() {
       </main>
 
       <footer className="border-t border-slate-200 bg-white px-5 py-8 text-center text-sm text-slate-500">
-        Cognitive Care Assistant · Prototype digital health platform · Not a diagnostic medical device
+        <span className="inline-flex items-center justify-center gap-2">
+          <Image src="/digital_brain.png" alt="" width={28} height={28} className="h-7 w-7 object-contain" />
+          Cognitive Care Assistant · Prototype digital health platform · Not a diagnostic medical device
+        </span>
       </footer>
     </div>
   );

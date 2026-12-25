@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 
 const MODEL_URL = "/models/CCA_MyoWare_Cover_v1.stl";
 const FALLBACK_SRC = "/models/hardware/myoware-front.png";
-const LOGO_SRC = "/icons/cca-ios-app-icon.png";
 
 type ViewerStatus = "idle" | "loading" | "ready" | "fallback";
 
@@ -67,10 +66,10 @@ export function MyoWareShowcase() {
           "Interactive 3D prototype enclosure concept. Drag to explore in 3D.",
         );
 
-        const hemi = new THREE.HemisphereLight(0xf8fbff, 0x8aa0b8, 0.85);
+        const hemi = new THREE.HemisphereLight(0xf8fbff, 0x8aa0b8, 0.55);
         scene.add(hemi);
-        const key = new THREE.DirectionalLight(0xffffff, 1.35);
-        key.position.set(3.2, 5.4, 2.6);
+        const key = new THREE.DirectionalLight(0xffffff, 1.85);
+        key.position.set(2.4, 6.2, 1.8);
         key.castShadow = true;
         key.shadow.mapSize.set(1024, 1024);
         key.shadow.camera.near = 0.5;
@@ -80,10 +79,13 @@ export function MyoWareShowcase() {
         key.shadow.camera.top = 4;
         key.shadow.camera.bottom = -4;
         scene.add(key);
-        const fill = new THREE.DirectionalLight(0x93c5fd, 0.45);
+        const graze = new THREE.DirectionalLight(0xffffff, 1.45);
+        graze.position.set(-1.6, 0.8, 4.2);
+        scene.add(graze);
+        const fill = new THREE.DirectionalLight(0x93c5fd, 0.28);
         fill.position.set(-3.4, 2.2, -1.8);
         scene.add(fill);
-        const rim = new THREE.PointLight(0x67e8f9, 0.35, 12);
+        const rim = new THREE.PointLight(0x67e8f9, 0.22, 12);
         rim.position.set(0, 1.6, 2.2);
         scene.add(rim);
 
@@ -107,9 +109,10 @@ export function MyoWareShowcase() {
         geometry.center();
 
         const material = new THREE.MeshStandardMaterial({
-          color: "#141414",
-          roughness: 0.78,
-          metalness: 0.08,
+          color: "#2c2c2c",
+          roughness: 0.48,
+          metalness: 0.04,
+          flatShading: true,
         });
         const mesh = new THREE.Mesh(geometry, material);
         mesh.castShadow = true;
@@ -126,21 +129,7 @@ export function MyoWareShowcase() {
         group.scale.setScalar(scale);
         scene.add(group);
 
-        const logoTex = await new THREE.TextureLoader().loadAsync(LOGO_SRC);
-        logoTex.colorSpace = THREE.SRGBColorSpace;
-        const logo = new THREE.Mesh(
-          new THREE.PlaneGeometry(18, 18),
-          new THREE.MeshBasicMaterial({
-            map: logoTex,
-            transparent: true,
-            depthWrite: false,
-          }),
-        );
-        logo.rotation.x = -Math.PI / 2;
-        logo.position.set(-14, 7.7, 0);
-        group.add(logo);
-
-        const defaultRot = { x: 0.55, y: 0.9 + Math.PI };
+        const defaultRot = { x: 0.82, y: 0.55 + Math.PI };
         group.rotation.set(defaultRot.x, defaultRot.y, 0);
 
         let dragging = false;
@@ -232,7 +221,6 @@ export function MyoWareShowcase() {
           renderer.domElement.removeEventListener("pointerleave", onLeave);
           geometry.dispose();
           material.dispose();
-          logoTex.dispose();
           renderer.dispose();
           renderer.domElement.remove();
         };
@@ -267,8 +255,11 @@ export function MyoWareShowcase() {
           </p>
         )}
       </div>
-      <div className="flex flex-col gap-1 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm font-medium text-slate-700">Drag to explore in 3D.</p>
+      <div className="flex flex-col gap-2 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+        <p className="flex items-center gap-2 text-sm font-medium text-slate-700">
+          <img src="/digital_brain.png" alt="" width={28} height={28} className="h-7 w-7 object-contain" />
+          Drag to explore in 3D.
+        </p>
         <p className="text-sm text-slate-500">Prototype enclosure concept, not a finalized commercial product.</p>
       </div>
     </div>
