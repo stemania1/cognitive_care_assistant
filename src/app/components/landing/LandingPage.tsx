@@ -11,7 +11,6 @@ import {
   APP_MODULES,
   EXPERT_PROFILES,
   NAV_LINKS,
-  RESEARCH_TOPICS,
   RESPONDENT_GROUPS,
   SENSING_POINTS,
   SIGN_IN_HREF,
@@ -279,7 +278,7 @@ export function LandingPage() {
           </div>
         </section>
 
-        <section id="research" className="scroll-mt-24">
+        <section className="scroll-mt-24">
           <div className="cca-stat-band px-5 py-16 sm:px-8">
             <div className="cca-wrap">
               <p className="text-center text-sm font-semibold uppercase tracking-[0.16em] text-cyan-100">
@@ -372,47 +371,59 @@ export function LandingPage() {
             </div>
           </div>
 
-          <div id="research-validation" className="cca-section cca-dark scroll-mt-24">
+          <div id="research" className="cca-research-section cca-dark scroll-mt-24">
+            <span id="research-validation" className="sr-only" />
             <div className="cca-wrap">
-              <p className="cca-kicker">Research and Validation</p>
-              <h2 className="cca-h2">Where Innovation Meets Research.</h2>
-              <p className="cca-lead">
-                CCA&apos;s development combines biomedical sensing, interface evaluation, and professional feedback. The work below is prototype research, not clinical validation.
-              </p>
-              <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {RESEARCH_TOPICS.map((topic) => (
-                  <li key={topic} className="cca-card px-5 py-4 text-lg text-white">
-                    {topic}
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-10 grid gap-4 md:grid-cols-3">
-                <figure className="cca-card overflow-hidden p-3">
-                  <Image src="/models/hardware/myoware-2.0.png" alt="MyoWare 2.0 muscle sensor used in CCA EMG prototype evaluation" width={640} height={480} className="cca-photo" />
-                  <figcaption className="px-2 py-3 text-sm text-slate-300">EMG sensor hardware used in prototype evaluation.</figcaption>
-                </figure>
-                <figure className="cca-card overflow-hidden p-3">
-                  <Image src="/models/hardware/amg8833.png" alt="AMG8833 thermal sensor used in CCA thermal prototype evaluation" width={640} height={480} className="cca-photo" />
-                  <figcaption className="px-2 py-3 text-sm text-slate-300">Thermal sensor hardware used in prototype evaluation.</figcaption>
-                </figure>
-                <figure className="cca-card overflow-hidden p-3">
-                  <Image src="/models/hardware/raspberry-pi-4.png" alt="Raspberry Pi 4 board used with the CCA thermal sensor setup" width={640} height={480} className="cca-photo" />
-                  <figcaption className="px-2 py-3 text-sm text-slate-300">Raspberry Pi 4 board used with the CCA thermal sensor setup.</figcaption>
-                </figure>
+              <h2 className="cca-research-title">Explore Our Research.</h2>
+              <div className="cca-research-grid">
+                <a
+                  href="/research/cca-research-paper.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="cca-research-card"
+                >
+                  <span className="cca-research-icon" aria-hidden="true">
+                    <svg viewBox="0 0 48 48" fill="none">
+                      <path d="M14 6h14l10 10v26a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z" stroke="currentColor" strokeWidth="2" />
+                      <path d="M28 6v10h10" stroke="currentColor" strokeWidth="2" />
+                      <path d="M18 26h12M18 32h12M18 20h6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                    </svg>
+                  </span>
+                  <span className="cca-research-card-title">Research Paper</span>
+                  <span className="cca-research-card-btn">View Research Paper</span>
+                </a>
+                <a
+                  href="/research/cca-research-poster.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="cca-research-card"
+                >
+                  <span className="cca-research-icon" aria-hidden="true">
+                    <svg viewBox="0 0 48 48" fill="none">
+                      <rect x="10" y="6" width="28" height="36" rx="2" stroke="currentColor" strokeWidth="2" />
+                      <path d="M16 14h16M16 20h16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                      <rect x="16" y="26" width="16" height="10" rx="1" stroke="currentColor" strokeWidth="2" />
+                    </svg>
+                  </span>
+                  <span className="cca-research-card-title">Research Poster</span>
+                  <span className="cca-research-card-btn">View Research Poster</span>
+                </a>
+                <a
+                  href="/research/cca-research-video.mp4"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="cca-research-card"
+                >
+                  <span className="cca-research-icon" aria-hidden="true">
+                    <svg viewBox="0 0 48 48" fill="none">
+                      <circle cx="24" cy="24" r="16" stroke="currentColor" strokeWidth="2" />
+                      <path d="M21 17.5v13l11-6.5-11-6.5Z" fill="currentColor" />
+                    </svg>
+                  </span>
+                  <span className="cca-research-card-title">Research Video</span>
+                  <span className="cca-research-card-btn">Watch Research Video</span>
+                </a>
               </div>
-              <p className="mt-6 text-sm text-slate-300">
-                Research graphs stored in the repository are synthetic demonstration artifacts and are not shown here as clinical evidence.
-              </p>
-              <a
-                href="#research-validation"
-                className="cca-btn mt-8 bg-white text-[#0b1f3a]"
-                onClick={(event) => {
-                  event.preventDefault();
-                  scrollToId("research-validation");
-                }}
-              >
-                View Our Research
-              </a>
             </div>
           </div>
         </section>

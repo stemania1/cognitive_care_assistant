@@ -460,6 +460,103 @@
   border-color: rgba(125, 211, 252, 0.45);
 }
 
+.cca-research-section {
+  padding: 4.25rem 1.25rem;
+}
+
+.cca-research-title {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 720;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  text-align: center;
+}
+
+.cca-research-grid {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 2.25rem;
+}
+
+.cca-research-card {
+  display: flex;
+  min-height: 240px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2rem 1.5rem;
+  border: 1px solid rgba(148, 197, 253, 0.22);
+  border-radius: 1.25rem;
+  background: rgba(255, 255, 255, 0.03);
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+  transition: border-color 200ms ease, background 200ms ease, transform 200ms ease, box-shadow 200ms ease;
+}
+
+.cca-research-card:hover {
+  border-color: rgba(103, 232, 249, 0.7);
+  background: rgba(255, 255, 255, 0.06);
+  transform: translateY(-3px);
+  box-shadow: 0 16px 32px -22px rgba(34, 211, 238, 0.55);
+}
+
+.cca-research-icon {
+  display: flex;
+  height: 3.5rem;
+  width: 3.5rem;
+  align-items: center;
+  justify-content: center;
+  color: #67e8f9;
+}
+
+.cca-research-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.cca-research-card-title {
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.cca-research-card-btn {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.35rem;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid rgba(103, 232, 249, 0.45);
+  border-radius: 999px;
+  color: #e0f2fe;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: background 200ms ease, border-color 200ms ease, color 200ms ease;
+}
+
+.cca-research-card:hover .cca-research-card-btn {
+  border-color: #67e8f9;
+  background: rgba(103, 232, 249, 0.12);
+  color: #fff;
+}
+
+@media (min-width: 768px) {
+  .cca-research-section {
+    padding: 4.75rem 2rem;
+  }
+
+  .cca-research-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cca-landing *,
   .cca-landing *::before,

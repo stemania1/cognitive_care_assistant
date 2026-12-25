@@ -62,16 +62,6 @@ export const APP_MODULES = [
   "Memory Games",
 ] as const;
 
-export const RESEARCH_TOPICS = [
-  "Biomedical engineering research",
-  "EMG sensor evaluation",
-  "Thermal sensor evaluation",
-  "Usability and interface design assessment",
-  "Healthcare professional feedback",
-  "BrainNet research",
-  "Future development opportunities",
-] as const;
-
 export type ExpertProfile = {
   id: string;
   name: string;
