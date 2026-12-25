@@ -1,13 +1,27 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { auth } from "@clerk/nextjs/server";
+import { LandingPage } from "./components/landing/LandingPage";
+
+export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Reimagining the Future of Dementia Care",
+  description:
+    "Cognitive Care Assistant bridges biomedical engineering, artificial intelligence, and cognitive monitoring to empower caregivers and support individuals living with dementia.",
+  alternates: { canonical: "/" },
+};
 
 /**
- * Root route. Redirect on the server so it works even when client-side
- * JavaScript is slow or stalls (e.g. iPad Safari during the intro animation),
- * which previously left the page stuck on "Redirecting to sign in…".
- * Signed-in users go straight to the dashboard; everyone else to sign-in.
+ * Public homepage. Signed-in users keep their existing path into the app.
+ * Signed-out visitors see the Conrad Challenge landing page without an account.
  */
 export default async function Home() {
-  const { userId } = await auth();
-  redirect(userId ? "/dashboard" : "/signin");
+  if (process.env.CLERK_SECRET_KEY) {
+    const { userId } = await auth();
+    if (userId) {
+      redirect("/dashboard");
+    }
+  }
+  return <LandingPage />;
 }

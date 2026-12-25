@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useState } from "react";
 
 const ANIM_MS = 3200;
@@ -18,6 +19,7 @@ type LoadPhase = "intro" | "welcome";
  * Runs on every full page load (including refresh). Client-side navigations keep the root layout mounted, so the intro does not replay until the next reload.
  */
 export function CareTogetherLoadScreen() {
+  const pathname = usePathname();
   const [clientReady, setClientReady] = useState(false);
 
   useLayoutEffect(() => {
@@ -25,6 +27,8 @@ export function CareTogetherLoadScreen() {
   }, []);
 
   if (!clientReady) return null;
+  // Public landing page should be immediately readable for signed-out visitors.
+  if (pathname === "/" || pathname === "/landing") return null;
 
   return <CareIntroSequence />;
 }
