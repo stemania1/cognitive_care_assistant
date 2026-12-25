@@ -279,28 +279,28 @@ export function LandingPage() {
             </div>
 
             <div className="mt-16 grid items-center gap-10 lg:grid-cols-2">
-              <figure className="cca-card order-2 overflow-hidden lg:order-1">
-                <Image
-                  src="/images/CCA-Original-Photo-Tablet.png"
-                  alt="Cognitive Care Assistant dashboard on a tablet, showing Daily Checks, Medication and Nutrition, Sleep Behaviors, Exercise, Memory Games, and Photo Album"
-                  width={815}
-                  height={608}
-                  className="cca-photo"
-                />
-              </figure>
+              <div className="cca-card order-2 p-6 lg:order-1">
+                <p className="text-sm font-semibold uppercase tracking-[0.14em] text-blue-700">Caregiver dashboard modules</p>
+                <p className="mt-3 text-base leading-relaxed text-slate-600">
+                  These are the six primary modules in the existing CCA application. This overview lists the modules only and does not repeat the hero photograph.
+                </p>
+                <ol className="mt-5 space-y-3">
+                  {APP_MODULES.map((module, index) => (
+                    <li key={module} className="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0b1f3a] text-sm font-semibold text-white">
+                        {index + 1}
+                      </span>
+                      <span className="font-medium text-slate-800">{module}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
               <div className="order-1 lg:order-2">
                 <p className="text-sm font-semibold uppercase tracking-[0.14em] text-blue-700">Existing application</p>
                 <h3 className="mt-2 text-3xl font-semibold tracking-tight text-[#0b1f3a]">Connected Cognitive Care</h3>
                 <p className="mt-4 text-lg text-slate-600">
                   The current CCA application brings daily support modules into one caregiver-facing dashboard.
                 </p>
-                <ul className="mt-5 grid gap-2 sm:grid-cols-2">
-                  {APP_MODULES.map((module) => (
-                    <li key={module} className="rounded-xl border border-slate-200 bg-white px-4 py-3 font-medium text-slate-800">
-                      {module}
-                    </li>
-                  ))}
-                </ul>
                 <Link href={SIGN_IN_HREF} className="cca-btn cca-btn-primary mt-6">
                   Explore the CCA Platform
                 </Link>
@@ -474,8 +474,8 @@ export function LandingPage() {
                   <figcaption className="px-2 py-3 text-sm text-slate-300">Thermal sensor hardware used in prototype evaluation.</figcaption>
                 </figure>
                 <figure className="cca-card overflow-hidden p-3">
-                  <Image src="/images/cca-latest-prototype-hardware.png" alt="CCA prototype enclosure concept" width={1774} height={887} className="cca-photo" />
-                  <figcaption className="px-2 py-3 text-sm text-slate-300">Prototype enclosure concept.</figcaption>
+                  <Image src="/models/hardware/raspberry-pi-4.png" alt="Raspberry Pi 4 board used with the CCA thermal sensor setup" width={640} height={480} className="cca-photo" />
+                  <figcaption className="px-2 py-3 text-sm text-slate-300">Raspberry Pi 4 board used with the CCA thermal sensor setup.</figcaption>
                 </figure>
               </div>
               <p className="mt-6 text-sm text-slate-300">
@@ -500,7 +500,9 @@ export function LandingPage() {
             <p className="cca-kicker">Awards and Recognition</p>
             <h2 className="cca-h2 text-[#0b1f3a]">Innovation Recognized.</h2>
             <div className="cca-card mt-8 flex flex-col items-center gap-6 p-8 text-center sm:flex-row sm:text-left">
-              <Image src="/images/CAClogo-dome-only-color.png" alt="" width={120} height={120} className="h-24 w-24 object-contain" />
+              <div className="flex h-24 w-full max-w-xs items-center justify-center rounded-xl bg-[#0b1f3a] px-4 sm:w-56">
+                <Image src="/images/CAClogo-white-letters-only.png" alt="Congressional App Challenge" width={220} height={80} className="h-auto w-full object-contain" />
+              </div>
               <div>
                 <h3 className="text-2xl font-semibold text-[#0b1f3a]">2025 Congressional App Challenge</h3>
                 <p className="mt-2 text-lg text-slate-600">
@@ -525,31 +527,15 @@ export function LandingPage() {
               </p>
               <button
                 type="button"
-                className="relative mt-8 block w-full overflow-hidden rounded-[1.6rem] bg-[#071428] text-left"
+                className="relative mt-8 flex min-h-[280px] w-full flex-col items-center justify-center overflow-hidden rounded-[1.6rem] bg-[#071428] px-6 py-16 text-center sm:min-h-[360px]"
                 onClick={() => setVideoOpen(true)}
                 aria-label="Play innovation video placeholder"
               >
-                <div className="grid md:grid-cols-2">
-                  <Image
-                    src="/images/CCA-Original-Photo-Tablet.png"
-                    alt=""
-                    width={815}
-                    height={608}
-                    className="cca-photo"
-                  />
-                  <Image
-                    src="/images/cca-latest-prototype-hardware.png"
-                    alt=""
-                    width={1774}
-                    height={887}
-                    className="cca-photo bg-white"
-                  />
-                </div>
-                <span className="absolute inset-0 flex items-center justify-center">
-                  <span className="flex h-20 w-20 items-center justify-center rounded-full bg-white text-3xl text-[#0b1f3a] shadow-xl">
-                    ▶
-                  </span>
+                <span className="flex h-20 w-20 items-center justify-center rounded-full bg-white text-3xl text-[#0b1f3a]">
+                  ▶
                 </span>
+                <span className="mt-5 text-lg font-medium text-white">Conrad Challenge Innovation Video</span>
+                <span className="mt-2 max-w-md text-sm text-slate-300">Placeholder until the final video URL is available.</span>
               </button>
               {videoOpen && (
                 <p className="cca-placeholder mt-4 rounded-xl px-4 py-3 text-sm">

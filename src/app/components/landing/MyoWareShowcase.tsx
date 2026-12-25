@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 
 const MODEL_URL = "/models/CCA_MyoWare_Cover_v1.stl";
-const FALLBACK_SRC = "/images/cca-latest-prototype-hardware.png";
-const LOGO_SRC = "/digital_brain.png";
+const FALLBACK_SRC = "/models/hardware/myoware-front.png";
+const LOGO_SRC = "/icons/cca-ios-app-icon.png";
 
 type ViewerStatus = "idle" | "loading" | "ready" | "fallback";
 
@@ -253,7 +253,7 @@ export function MyoWareShowcase() {
         {(status !== "ready") && (
           <img
             src={FALLBACK_SRC}
-            alt="Latest CCA prototype hardware enclosure, shown as a static fallback while the 3D model loads"
+            alt="MyoWare muscle sensor board, shown as a static fallback while the 3D enclosure model loads"
             className="cca-photo absolute inset-0 h-full w-full object-contain p-4"
           />
         )}
