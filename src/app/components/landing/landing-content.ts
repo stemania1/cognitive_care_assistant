@@ -5,7 +5,6 @@ export const SIGN_IN_HREF = "/signin";
 export const NAV_LINKS = [
   { href: "#home", label: "Home" },
   { href: "#innovation", label: "Our Innovation" },
-  { href: "#technology", label: "Technology" },
   { href: "#research", label: "Research" },
   { href: "#impact", label: "Our Impact" },
   { href: "#team", label: "Our Team" },
@@ -61,16 +60,6 @@ export const APP_MODULES = [
   "Sleep Behaviors",
   "Photo Album",
   "Memory Games",
-] as const;
-
-export const BRAINNET_HIGHLIGHTS = [
-  "Multimodal data integration",
-  "Artificial intelligence",
-  "Cognitive monitoring",
-  "Behavioral observations",
-  "Embedded sensing technologies",
-  "Digital biomarker research",
-  "Future neuroimaging and blood biomarker integration",
 ] as const;
 
 export const RESEARCH_TOPICS = [

@@ -3,14 +3,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { BrainNetDiagram } from "../brainnet/BrainNetDiagram";
 import { AnimatedSurveyStat } from "./AnimatedSurveyStat";
 import { LandingTestimonials } from "./LandingTestimonials";
 import { MyoWareShowcase } from "./MyoWareShowcase";
 import {
   ALL_TESTIMONIALS,
   APP_MODULES,
-  BRAINNET_HIGHLIGHTS,
   EXPERT_PROFILES,
   NAV_LINKS,
   RESEARCH_TOPICS,
@@ -276,54 +274,6 @@ export function LandingPage() {
                 <Link href={SIGN_IN_HREF} className="cca-btn cca-btn-primary mt-6">
                   Explore the CCA Platform
                 </Link>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section id="technology" className="cca-section cca-dark scroll-mt-24">
-          <div className="cca-wrap">
-            <p className="cca-kicker">BrainNet Technology</p>
-            <h2 className="cca-h2">Connecting Data. Advancing Cognitive Care.</h2>
-            <p className="cca-lead">
-              BrainNet is CCA&apos;s research architecture for bringing sensor readings, cognitive assessments, and caregiver review into one monitoring path.
-            </p>
-
-            <ol className="mt-10 grid gap-3 md:grid-cols-4">
-              {["Biomedical Sensors", "Cognitive Assessments", "BrainNet Analytics", "Caregiver & Healthcare Dashboards"].map(
-                (step, index) => (
-                  <li key={step} className="cca-card p-5">
-                    <p className="text-sm font-semibold text-cyan-300">0{index + 1}</p>
-                    <p className="mt-2 text-lg font-semibold text-white">{step}</p>
-                  </li>
-                ),
-              )}
-            </ol>
-
-            <div className="cca-card mt-8 overflow-x-auto bg-white p-4 text-slate-800 sm:p-6">
-              <BrainNetDiagram />
-            </div>
-
-            <div className="mt-8 grid gap-4 md:grid-cols-2">
-              <div className="cca-card p-6">
-                <h3 className="text-xl font-semibold text-white">Demonstrated prototype capabilities</h3>
-                <ul className="mt-4 space-y-2 text-slate-200">
-                  {BRAINNET_HIGHLIGHTS.filter((item) => !item.startsWith("Future") && item !== "Digital biomarker research").map(
-                    (item) => (
-                      <li key={item}>{item}</li>
-                    ),
-                  )}
-                </ul>
-              </div>
-              <div className="cca-card p-6">
-                <h3 className="text-xl font-semibold text-white">Future research objectives</h3>
-                <ul className="mt-4 space-y-2 text-slate-200">
-                  <li>Digital biomarker research</li>
-                  <li>Future neuroimaging and blood biomarker integration</li>
-                </ul>
-                <p className="mt-4 text-sm text-slate-300">
-                  CCA does not claim clinical diagnosis. Prototype outputs are intended to support observation and caregiver insight.
-                </p>
               </div>
             </div>
           </div>
