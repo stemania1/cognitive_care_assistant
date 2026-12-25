@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { BrainNetDiagram } from "../brainnet/BrainNetDiagram";
 import { AnimatedSurveyStat } from "./AnimatedSurveyStat";
 import { LandingTestimonials } from "./LandingTestimonials";
@@ -33,72 +33,6 @@ function scrollToId(id: string) {
 export function LandingPage() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [videoOpen, setVideoOpen] = useState(false);
-  const heroRef = useRef<HTMLElement>(null);
-  const heroPhotoRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const hero = heroRef.current;
-    const photo = heroPhotoRef.current;
-    if (!hero || !photo) return;
-
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const coarse = window.matchMedia("(pointer: coarse)");
-    const hoverNone = window.matchMedia("(hover: none)");
-    if (reduced.matches || coarse.matches || hoverNone.matches) return;
-
-    let frame = 0;
-    let targetX = 0;
-    let targetY = 0;
-    let currentX = 0;
-    let currentY = 0;
-
-    const apply = () => {
-      photo.style.setProperty("--cca-hero-parallax-x", `${currentX.toFixed(2)}px`);
-      photo.style.setProperty("--cca-hero-parallax-y", `${currentY.toFixed(2)}px`);
-    };
-
-    const tick = () => {
-      currentX += (targetX - currentX) * 0.12;
-      currentY += (targetY - currentY) * 0.12;
-      apply();
-      if (Math.abs(targetX - currentX) > 0.04 || Math.abs(targetY - currentY) > 0.04) {
-        frame = window.requestAnimationFrame(tick);
-      } else {
-        currentX = targetX;
-        currentY = targetY;
-        apply();
-        frame = 0;
-      }
-    };
-
-    const startTick = () => {
-      if (!frame) frame = window.requestAnimationFrame(tick);
-    };
-
-    const onPointerMove = (event: PointerEvent) => {
-      if (event.pointerType !== "mouse") return;
-      const rect = hero.getBoundingClientRect();
-      const nx = ((event.clientX - rect.left) / Math.max(rect.width, 1)) * 2 - 1;
-      const ny = ((event.clientY - rect.top) / Math.max(rect.height, 1)) * 2 - 1;
-      targetX = Math.max(-1, Math.min(1, nx)) * 10;
-      targetY = Math.max(-1, Math.min(1, ny)) * 10;
-      startTick();
-    };
-
-    const onPointerLeave = () => {
-      targetX = 0;
-      targetY = 0;
-      startTick();
-    };
-
-    hero.addEventListener("pointermove", onPointerMove);
-    hero.addEventListener("pointerleave", onPointerLeave);
-    return () => {
-      hero.removeEventListener("pointermove", onPointerMove);
-      hero.removeEventListener("pointerleave", onPointerLeave);
-      if (frame) window.cancelAnimationFrame(frame);
-    };
-  }, []);
 
   return (
     <div className="cca-landing min-h-screen">
@@ -177,7 +111,7 @@ export function LandingPage() {
       </header>
 
       <main>
-        <section id="home" ref={heroRef} className="cca-hero scroll-mt-24">
+        <section id="home" className="cca-hero scroll-mt-24">
           <div className="cca-hero-atmosphere" aria-hidden="true" />
           <div className="cca-hero-inner">
             <div className="cca-hero-copy">
@@ -227,7 +161,7 @@ export function LandingPage() {
               </p>
             </div>
             <figure className="cca-hero-photo">
-              <div ref={heroPhotoRef} className="cca-hero-photo-frame">
+              <div className="cca-hero-photo-frame">
                 <Image
                   src="/images/CCA-Original-Photo-Tablet.png"
                   alt="An older adult using the Cognitive Care Assistant dashboard on a tablet"
