@@ -1,13 +1,8 @@
 import { clerkMiddleware } from "@clerk/nextjs/server";
-import { NextResponse } from "next/server";
 
-// Local preview only: this environment has no CLERK_SECRET_KEY.
-// Committed middleware remains clerkMiddleware(); /landing is not auth-gated.
-export default process.env.CLERK_SECRET_KEY
-  ? clerkMiddleware()
-  : function middleware() {
-      return NextResponse.next();
-    };
+// Public marketing routes, including `/landing`, are not auth-gated.
+// `/landing` stays reachable even when a visitor is signed in.
+export default clerkMiddleware();
 
 export const config = {
   matcher: [
